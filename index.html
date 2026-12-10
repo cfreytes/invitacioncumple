@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Las Claras te invitan · Cumple 28</title>
+<meta name="description" content="Sábado 16 de enero · 20 hs · Gregorio Vélez 4280. Todas las Claras te esperan.">
+<!-- Vista previa al compartir por WhatsApp: cambiá TU-USUARIO y TU-REPO por los tuyos -->
+<meta property="og:title" content="Las Claras te invitan a su cumple 28 🎉">
+<meta property="og:description" content="Sábado 16 de enero · 20 hs. Bajá y enterate de todo.">
+<meta property="og:image" content="https://TU-USUARIO.github.io/TU-REPO/media/clara-neutra.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#121212;
+    --paper:#fffaf0;
+    --font:'Bricolage Grotesque', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-snap-type:y proximity;scroll-behavior:smooth}
+  body{font-family:var(--font);color:var(--ink);background:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+  /* ---------- Botón de sonido ---------- */
+  #sound{
+    position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:50;
+    font:600 14px var(--font);padding:10px 14px;border-radius:999px;border:2px solid var(--ink);
+    background:var(--paper);color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink);
+  }
+  #sound[aria-pressed="true"]{background:var(--ink);color:var(--paper);box-shadow:3px 3px 0 var(--paper)}
+
+  /* ---------- Barra de progreso ---------- */
+  #progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--paper);z-index:60;mix-blend-mode:difference}
+
+  /* ---------- Cada Clara ---------- */
+  .clara{
+    min-height:100svh;scroll-snap-align:start;position:relative;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:48px 22px 80px;gap:22px;background:var(--bg);color:var(--fg,var(--ink));overflow:hidden;
+  }
+  .tag{
+    font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;
+    border:2px solid currentColor;border-radius:999px;padding:6px 12px;
+    opacity:0;transform:translateY(10px);transition:all .5s ease .1s;
+  }
+  .card{
+    height:min(68svh,150vw);aspect-ratio:9/16;max-width:86vw;border-radius:22px;overflow:hidden;position:relative;
+    border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);background:#000;
+    transform:translateY(40px) rotate(var(--tilt,-2deg)) scale(.92);opacity:0;
+    transition:transform .8s cubic-bezier(.2,.9,.25,1.2),opacity .5s ease;
+  }
+  .card img,.card video{width:100%;height:100%;object-fit:cover;object-position:var(--focus,50% 50%);display:block}
+  .card img.kb{animation:kenburns 14s ease-in-out infinite alternate;animation-play-state:paused}
+  @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.12) translate(-2%,-2%)}}
+
+  .placeholder{
+    width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    background:repeating-linear-gradient(45deg,#0000 0 14px,#ffffff14 14px 28px),var(--bg);
+    color:var(--fg,var(--ink));text-align:center;padding:20px;
+  }
+  .placeholder b{font-size:28px;font-weight:800;line-height:1}
+  .placeholder span{font-size:14px;opacity:.75}
+
+  .bubble{
+    max-width:min(88vw,460px);background:var(--paper);color:var(--ink);
+    border:3px solid var(--ink);border-radius:22px;padding:16px 20px;box-shadow:5px 5px 0 var(--ink);
+    font-size:clamp(19px,5vw,24px);line-height:1.25;font-weight:600;position:relative;
+    opacity:0;transform:translateY(20px);transition:all .6s ease .45s;
+  }
+  .bubble::before{
+    content:"";position:absolute;top:-14px;left:38px;width:22px;height:22px;background:var(--paper);
+    border-left:3px solid var(--ink);border-top:3px solid var(--ink);transform:rotate(45deg);
+  }
+  .chip{
+    display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:clamp(26px,8vw,40px);line-height:1;
+    background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:16px;text-decoration:none;
+    opacity:0;transform:scale(.6) rotate(-4deg);transition:all .5s cubic-bezier(.2,.9,.25,1.4) .9s;
+  }
+  a.chip::after{content:"↗";font-size:.7em}
+  .hint{
+    position:absolute;bottom:max(22px,env(safe-area-inset-bottom));font-weight:600;font-size:14px;opacity:0;
+    transition:opacity .5s ease .9s;display:flex;flex-direction:column;align-items:center;gap:2px;
+  }
+  .hint i{font-style:normal;font-size:22px;animation:bob 1.2s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(6px)}}
+
+  .clara.on .tag,.clara.on .bubble{opacity:1;transform:none}
+  .clara.on .card{opacity:1;transform:translateY(0) rotate(var(--tilt,-2deg)) scale(1)}
+  .clara.on .chip{opacity:1;transform:rotate(-2deg)}
+  .clara.on .hint{opacity:.85}
+  .clara.on .card img.kb{animation-play-state:running}
+
+  /* ---------- Cierre + formulario ---------- */
+  #final{background:var(--ink);color:var(--paper);padding:80px 22px 60px;display:flex;flex-direction:column;align-items:center;gap:28px}
+  #final h2{font-size:clamp(34px,10vw,64px);font-weight:800;line-height:.95;text-align:center;max-width:12ch}
+  #final h2 em{font-style:normal;color:#ff5fa2}
+  .grid{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:min(92vw,520px)}
+  .grid > div{width:calc((100% - 40px)/6);min-width:48px;aspect-ratio:9/16;border-radius:10px;overflow:hidden;border:2px solid var(--paper);background:#333}
+  .grid img{width:100%;height:100%;object-fit:cover}
+  .grid .q{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;color:#fff8}
+  .resumen{width:min(92vw,520px);display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .resumen div{background:#ffffff12;border:2px solid #ffffff30;border-radius:16px;padding:14px}
+  .resumen small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:4px}
+  .resumen b{font-size:20px;line-height:1.1}
+  .resumen .wide{grid-column:1/-1}
+  .resumen a{color:inherit}
+
+  form{width:min(92vw,520px);background:var(--paper);color:var(--ink);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:16px;border:3px solid var(--paper)}
+  form h3{font-size:26px;font-weight:800;line-height:1.05}
+  form p.sub{font-size:15px;opacity:.75;margin-top:-8px}
+  label{font-weight:600;font-size:14px;display:flex;flex-direction:column;gap:6px}
+  input[type=text],input[type=email],textarea{
+    font:500 17px var(--font);padding:13px 14px;border-radius:12px;border:2px solid var(--ink);background:#fff;width:100%
+  }
+  textarea{min-height:76px;resize:vertical}
+  .opts{display:flex;gap:8px;flex-wrap:wrap}
+  .opts input{position:absolute;opacity:0;pointer-events:none}
+  .opts label{flex:1;min-width:90px;text-align:center;padding:12px 8px;border:2px solid var(--ink);border-radius:12px;cursor:pointer;font-size:15px;display:block}
+  .opts input:checked+label{background:var(--ink);color:var(--paper)}
+  .opts input:focus-visible+label{outline:3px solid #ff5fa2;outline-offset:2px}
+  button.go{font:800 19px var(--font);padding:16px;border-radius:14px;border:none;background:#ff5fa2;color:var(--ink);cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+  button.go:disabled{opacity:.6}
+  .ok{display:none;text-align:center;flex-direction:column;gap:14px;align-items:center}
+  .ok b{font-size:26px;line-height:1.1}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .btns a{font:600 15px var(--font);padding:11px 14px;border-radius:12px;border:2px solid var(--ink);color:var(--ink);text-decoration:none}
+  .err{color:#c0003c;font-size:14px;font-weight:600;display:none}
+  footer{font-size:13px;opacity:.5;text-align:center}
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+    .tag,.card,.bubble,.chip,.hint{opacity:1!important;transform:none!important}
+  }
+</style>
+</head>
+<body>
+
+<button id="sound" aria-pressed="false">🔇 Activar sonido</button>
+<div id="progress"></div>
+<main id="claras"></main>
+
+<section id="final">
+  <div class="grid" id="grid"></div>
+  <h2>¿Por qué tantas? Porque <em>todas somos Clara.</em></h2>
+  <p style="max-width:34ch;text-align:center;font-size:19px;line-height:1.35;opacity:.9">
+    Varias Claras (o momentos de Clara) en una sola Clara. ¡Completá el formulario para confirmar asistencia! <span style="opacity:.7">(te va a llegar por mail una invitación de Calendar con toda esta info junta)</span>
+  </p>
+
+  <div class="resumen">
+    <div><small>Cuándo</small><b>Sábado 16 de enero</b></div>
+    <div><small>Hora</small><b>Desde las 20 hs</b></div>
+    <div class="wide"><small>Dónde</small><b><a id="mapsLink" target="_blank" rel="noopener">Gregorio Vélez 4280 ↗</a></b></div>
+  </div>
+
+  <form id="rsvp" novalidate>
+    <div class="ask">
+      <h3>¿Venís? 🎉</h3>
+      <p class="sub">Te mandamos la invitación al mail.</p>
+    </div>
+    <label>Tu nombre
+      <input type="text" name="nombre" autocomplete="name" required>
+    </label>
+    <label>Tu mail (ahí te llega la invitación)
+      <input type="email" name="email" autocomplete="email" inputmode="email" required>
+    </label>
+    <div>
+      <div style="font-weight:600;font-size:14px;margin-bottom:6px">¿Venís?</div>
+      <div class="opts">
+        <input type="radio" name="asistencia" id="a1" value="si" checked><label for="a1">¡Obvio! 🙌</label>
+        <input type="radio" name="asistencia" id="a2" value="capaz"><label for="a2">Capaz 🤔</label>
+        <input type="radio" name="asistencia" id="a3" value="no"><label for="a3">No puedo 😢</label>
+      </div>
+    </div>
+    <label>¿Algo para decirle a las Claras? (opcional)
+      <textarea name="mensaje" placeholder="Ej: llevo hielo / soy vegetariano / voy con alguien"></textarea>
+    </label>
+    <p class="err" id="err"></p>
+    <button class="go" type="submit">Mandar</button>
+
+    <div class="ok" id="ok">
+      <b id="okTitle">¡Listo! 🎉</b>
+      <p id="okText">En un ratito te llega la invitación al mail. Si no la ves, mirá en spam o agregala vos:</p>
+      <div class="btns" id="calBtns">
+        <a id="gcal" target="_blank" rel="noopener">Google Calendar</a>
+        <a id="ics" download="cumple-clara.ics">Apple / Outlook (.ics)</a>
+      </div>
+    </div>
+  </form>
+
+  <footer>Hecho con cariño por todas las Claras · 2027</footer>
+</section>
+
+<script>
+/* =========================================================
+   CONFIGURACIÓN: acá cambiás todo sin tocar el resto
+   ========================================================= */
+const EVENTO = {
+  titulo: 'Cumple 28 de Clara 🎉',
+  inicio: '2027-01-16T20:00:00-03:00',
+  fin:    '2027-01-17T04:00:00-03:00',
+  direccion: 'Gregorio Vélez 4280, Córdoba, Argentina',
+  detalle: 'Las Claras te esperan. Desde las 20 hs, con algo para comer.'
+};
+
+// Subtítulos: lo que dice cada Clara en su video. En false no se muestran (solo la info).
+const SUBTITULOS = false;
+
+// URL de tu Apps Script (ver README). Si queda vacía, el formulario funciona en "modo prueba".
+const SCRIPT_URL = '';
+
+/* Cada Clara:
+   - video: ruta al .mp4 de Flow (dejalo en null hasta que lo tengas)
+   - img:   imagen fija (se usa de portada del video, o sola con zoom lento)
+   - si no hay ni video ni img, aparece un lugar reservado
+   - dialogo: lo que dice la Clara en el video (guion para Flow)
+   - chip:  dato destacado que aparece abajo del globo (opcional)
+   - link:  si el chip tiene que abrir algo (opcional)            */
+const CLARAS = [
+  { nombre:'Clara de siempre', img:'media/clara-neutra.jpg', video:null, bg:'#ff5fa2',
+    dialogo:'¡Che! Te quiero invitar a mi cumple. Pero seguí scrolleando.' },
+
+  { nombre:'Clara lectora', img:'media/clara-tolstoi.jpg', video:null, bg:'#c6f432', tilt:'2deg',
+    dialogo:'Cumplo 28 años y quiero festejarlo con vos, pero seguí avanzando que te doy la data fina.',
+    chip:'28 🎂' },
+
+  { nombre:'Clara beatlera', img:'media/clara-beatles.jpg', video:null, bg:'#ffb020',
+    dialogo:'Lo voy a festejar el sábado 16… y sí, otra vez coincide con el BUM BUM, pero si seguís bajando te cuento más.',
+    chip:'Sáb 16 de enero' },
+
+  { nombre:'Clara squash', img:'media/clara-squash.jpg', video:null, bg:'#4d7cff', fg:'#fffaf0', tilt:'3deg',
+    dialogo:'¿El horario? Como siempre, medio que a la hora que quieras… yo desde las 20 hs te espero con algo para comer.',
+    chip:'Desde las 20 hs' },
+
+  { nombre:'Clara nerd de la compu', img:null, video:null, bg:'#00d1a0',
+    dialogo:'¿La dirección? La misma de todos los años: Gregorio Vélez 4280. Te dejo el link de Maps para que te sea aún más fácil.',
+    chip:'Gregorio Vélez 4280', link:'maps' },
+
+  { nombre:'Clara con rastas', img:'media/clara-rastas.jpg', video:null, bg:'#ff6a3d', tilt:'2deg',
+    dialogo:'Yo también soy Clara. No preguntes mucho.' },
+
+  { nombre:'Clara potterhead', img:null, video:null, bg:'#7b3fe4', fg:'#fffaf0',
+    dialogo:'Yo también soy Clara. Y no hace falta mandar lechuza: confirmás al final…' },
+
+  { nombre:'Clara universitaria', img:null, video:null, bg:'#ffe14d', tilt:'3deg',
+    dialogo:'Yo también soy Clara. Rendí mil finales, pero este es el más fácil: solo tenés que venir.' },
+
+  { nombre:'Clara fan de los Jonas', img:'media/clara-jonas.jpg', video:null, bg:'#ff3d7f', fg:'#fffaf0',
+    dialogo:'Vos traé ganas de cantar unos temazos, de tomar y comer algo rico.' },
+
+  { nombre:'Clara militante', img:null, video:null, bg:'#6cc4f5', tilt:'2deg',
+    dialogo:'Y como dice el General: mejor que decir es asistir. ¡DIGO!… hacer.' },
+
+  { nombre:'Clara de siempre', img:'media/clara-final.jpg', video:null, bg:'#fffaf0',
+    dialogo:'Bueno, en fin… te invitamos a nuestro cumple. Digo, a mi cumple.' },
+];
+
+/* =========================================================
+   De acá para abajo no hace falta tocar nada
+   ========================================================= */
+const mapsURL = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(EVENTO.direccion);
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const main = document.getElementById('claras');
+CLARAS.forEach((c, i) => {
+  const s = document.createElement('section');
+  s.className = 'clara';
+  s.style.setProperty('--bg', c.bg);
+  if (c.fg) s.style.setProperty('--fg', c.fg);
+  if (c.tilt) s.style.setProperty('--tilt', c.tilt);
+  if (c.focus) s.style.setProperty('--focus', c.focus);
+
+  let media;
+  if (c.video) {
+    media = `<video src="${c.video}" ${c.img ? `poster="${c.img}"` : ''} playsinline muted preload="metadata"></video>`;
+  } else if (c.img) {
+    media = `<img class="kb" src="${c.img}" alt="${esc(c.nombre)}" loading="${i < 2 ? 'eager' : 'lazy'}">`;
+  } else {
+    media = `<div class="placeholder"><b>${esc(c.nombre)}</b><span>llegando pronto…</span></div>`;
+  }
+
+  let chip = '';
+  if (c.chip) {
+    chip = c.link === 'maps'
+      ? `<a class="chip" href="${mapsURL}" target="_blank" rel="noopener">${esc(c.chip)}</a>`
+      : `<span class="chip">${esc(c.chip)}</span>`;
+  }
+
+  s.innerHTML = `
+    <div class="card">${media}</div>
+    ${SUBTITULOS && c.dialogo ? `<p class="bubble">${esc(c.dialogo)}</p>` : ''}
+    ${chip}
+    <span class="hint">seguí bajando<i>↓</i></span>`;
+  main.appendChild(s);
+});
+
+// Mosaico de todas las Claras en el cierre
+const grid = document.getElementById('grid');
+CLARAS.forEach(c => {
+  const d = document.createElement('div');
+  d.innerHTML = c.img ? `<img src="${c.img}" alt="" loading="lazy">` : `<div class="q" style="background:${c.bg};width:100%;height:100%">?</div>`;
+  grid.appendChild(d);
+});
+
+// Sonido (los navegadores solo dejan sonar videos después de un toque)
+let soundOn = false;
+const soundBtn = document.getElementById('sound');
+const hayVideos = CLARAS.some(c => c.video);
+if (!hayVideos) soundBtn.style.display = 'none';
+soundBtn.onclick = () => {
+  soundOn = !soundOn;
+  soundBtn.setAttribute('aria-pressed', soundOn);
+  soundBtn.textContent = soundOn ? '🔊 Sonido activado' : '🔇 Activar sonido';
+  document.querySelectorAll('.clara.on video').forEach(v => { v.muted = !soundOn; v.play().catch(()=>{}); });
+};
+
+// Aparecer cada Clara al llegar y reproducir su video
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    const v = e.target.querySelector('video');
+    if (e.isIntersecting) {
+      e.target.classList.add('on');
+      if (v) { v.currentTime = 0; v.muted = !soundOn; v.play().catch(() => { v.muted = true; v.play().catch(()=>{}); }); }
+    } else if (v) {
+      v.pause();
+    }
+  });
+}, { threshold: 0.55 });
+document.querySelectorAll('.clara').forEach(s => io.observe(s));
+
+// Barra de progreso
+const bar = document.getElementById('progress');
+addEventListener('scroll', () => {
+  const h = document.documentElement.scrollHeight - innerHeight;
+  bar.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%';
+}, { passive: true });
+
+// Links de calendario
+document.getElementById('mapsLink').href = mapsURL;
+const utc = iso => new Date(iso).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+document.getElementById('gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+  + '&text=' + encodeURIComponent(EVENTO.titulo)
+  + '&dates=' + utc(EVENTO.inicio) + '/' + utc(EVENTO.fin)
+  + '&details=' + encodeURIComponent(EVENTO.detalle + '\n' + location.href)
+  + '&location=' + encodeURIComponent(EVENTO.direccion);
+const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Las Claras//Cumple//ES','BEGIN:VEVENT',
+  'UID:cumple28-clara@lasclaras','DTSTAMP:' + utc(new Date().toISOString()),
+  'DTSTART:' + utc(EVENTO.inicio),'DTEND:' + utc(EVENTO.fin),
+  'SUMMARY:' + EVENTO.titulo,'LOCATION:' + EVENTO.direccion.replace(/,/g, '\\,'),
+  'DESCRIPTION:' + EVENTO.detalle.replace(/,/g, '\\,'),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+document.getElementById('ics').href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+
+// Formulario
+const form = document.getElementById('rsvp');
+const err = document.getElementById('err');
+form.addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const data = new FormData(form);
+  const nombre = (data.get('nombre') || '').trim();
+  const email = (data.get('email') || '').trim();
+  err.style.display = 'none';
+  if (!nombre) return showErr('Contanos tu nombre 🙂');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showErr('Revisá el mail, que ahí te llega la invitación.');
+
+  const btn = form.querySelector('button.go');
+  btn.disabled = true; btn.textContent = 'Mandando…';
+  try {
+    if (SCRIPT_URL) {
+      await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data) });
+    } else {
+      await new Promise(r => setTimeout(r, 600)); // modo prueba
+    }
+    const asis = data.get('asistencia');
+    form.querySelectorAll(':scope > :not(.ok)').forEach(el => el.style.display = 'none');
+    const ok = document.getElementById('ok');
+    ok.style.display = 'flex';
+    if (asis === 'no') {
+      document.getElementById('okTitle').textContent = '¡Te vamos a extrañar! 💛';
+      document.getElementById('okText').textContent = 'Gracias por avisar. Todas las Claras te mandan un abrazo.';
+      document.getElementById('calBtns').style.display = 'none';
+    } else if (asis === 'capaz') {
+      document.getElementById('okTitle').textContent = '¡Ojalá que sí! 🤞';
+    }
+  } catch (e) {
+    btn.disabled = false; btn.textContent = 'Mandar';
+    showErr('Algo falló. Probá de nuevo o avisale a Clara por WhatsApp.');
+  }
+});
+function showErr(m) { err.textContent = m; err.style.display = 'block'; }
+</script>
+</body>
+</html>
