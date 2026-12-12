@@ -42,6 +42,8 @@
     display:flex;flex-direction:column;align-items:center;justify-content:center;
     padding:48px 22px 80px;gap:22px;background:var(--bg);color:var(--fg,var(--ink));overflow:hidden;
   }
+  .clara{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+  .clara .card,.clara video,.clara img{-webkit-touch-callout:none;pointer-events:auto}
   .tag{
     font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;
     border:2px solid currentColor;border-radius:999px;padding:6px 12px;
@@ -103,6 +105,11 @@
   .grid > div{width:calc((100% - 24px)/4);max-width:96px;min-width:48px;aspect-ratio:9/16;border-radius:10px;overflow:hidden;border:2px solid var(--paper);background:#333}
   .grid img{width:100%;height:100%;object-fit:cover}
   .grid .q{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;color:#fff8}
+  .playlist{width:min(92vw,520px);display:flex;align-items:center;gap:14px;background:#c6f432;color:var(--ink);text-decoration:none;border:3px solid var(--paper);border-radius:20px;padding:12px;box-shadow:5px 5px 0 #ff5fa2}
+  .playlist img{width:72px;height:72px;border-radius:12px;border:2px solid var(--ink);flex:none}
+  .playlist span{font-size:15px;font-weight:600;line-height:1.25}
+  .playlist b{display:block;font-size:20px;font-weight:800}
+  .playlist::after{content:"↗";margin-left:auto;font-size:26px;font-weight:800;padding-right:6px}
   .resumen{width:min(92vw,520px);display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .resumen div{background:#ffffff12;border:2px solid #ffffff30;border-radius:16px;padding:14px}
   .resumen small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:4px}
@@ -287,6 +294,11 @@
   </p>
 
   <div id="quiz"></div>
+
+  <a class="playlist" href="https://open.spotify.com/playlist/0Z2SwkVqrzmO8GuEDVUMCB?si=4_jiHtB5R2WA-8U824BFUg&amp;utm_source=copy-link&amp;pt=e3a445cc5692d56c49f0285ce044cb31&amp;pi=RCyrqV8gTFiXZ" target="_blank" rel="noopener">
+    <img src="media/playlist.jpg" alt="">
+    <span><b>La playlist del cumple 🎶</b>Sumá el tema que no puede faltar</span>
+  </a>
 
   <div class="resumen">
     <div><small>Cuándo</small><b>Sábado 16 de enero</b></div>
@@ -631,11 +643,15 @@ sections.forEach((s, i) => {
   const hint = document.createElement('span');
   hint.className = 'tap-hint'; hint.textContent = '👆 tocá la pantalla: hay sorpresas';
   if (i === 0) s.querySelector('.card').after(hint);
-  s.addEventListener('click', ev => {
-    if (ev.target.closest('a,button')) return;
+  let ini = null;
+  s.addEventListener('pointerdown', ev => { ini = { x: ev.clientX, y: ev.clientY }; });
+  s.addEventListener('pointerup', ev => {
+    if (!ini || ev.target.closest('a,button')) return;
+    const mov = Math.hypot(ev.clientX - ini.x, ev.clientY - ini.y); ini = null;
+    if (mov > 12) return; // estaba scrolleando, no tocando
     flotar(ev.clientX, ev.clientY, REACC[Math.floor(Math.random() * REACC.length)]);
     const now = Date.now();
-    const arr = (taps.get(i) || []).filter(t => now - t < 2500); arr.push(now); taps.set(i, arr);
+    const arr = (taps.get(i) || []).filter(t => now - t < 4000); arr.push(now); taps.set(i, arr);
     if (arr.length === 5) { const egg = EGGS[i] || EGGS[0]; lluvia(egg.emojis); toast(egg.msg); taps.set(i, []); }
   });
 });
