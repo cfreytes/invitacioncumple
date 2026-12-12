@@ -812,7 +812,7 @@ if (quiz) quizInicio();
 /* ---------- ClarIA ---------- */
 const ia = $('#ia'), shade = $('#iaShade'), msgs = $('#iaMsgs'), iaIn = $('#iaIn');
 let historial = [];
-const SUGERENCIAS = ['¿Puedo llevar a alguien?', '¿Qué llevo?', '¿Hasta qué hora es?', '¿Cómo llego?', 'Contame de las Claras'];
+const SUGERENCIAS = ['¿Puedo llevar a alguien?', '¿Hasta qué hora es?', '¿Hay dónde estacionar?', '¿Cómo llego?', 'Contame de las Claras'];
 function burbuja(txt, quien) {
   const d = document.createElement('div'); d.className = 'msg ' + quien; d.textContent = txt;
   msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d;
