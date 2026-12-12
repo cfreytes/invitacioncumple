@@ -83,7 +83,7 @@
   .chip.long{font-size:clamp(20px,6vw,30px);text-align:center;max-width:86vw}
   a.chip::after{content:"↗";font-size:.7em}
   .hint{
-    position:absolute;bottom:max(22px,env(safe-area-inset-bottom));font-weight:600;font-size:14px;opacity:0;
+    position:absolute;left:22px;bottom:max(22px,env(safe-area-inset-bottom));font-weight:600;font-size:14px;opacity:0;
     transition:opacity .5s ease .9s;display:flex;flex-direction:column;align-items:center;gap:2px;
   }
   .hint i{font-style:normal;font-size:22px;animation:bob 1.2s ease-in-out infinite}
@@ -155,6 +155,8 @@
   #start{font:800 21px var(--font);padding:17px 28px;border-radius:999px;border:3px solid var(--ink);background:var(--paper);color:var(--ink);
     box-shadow:5px 5px 0 var(--ink);cursor:pointer;position:relative;animation:pulse 1.6s ease-in-out infinite}
   @keyframes pulse{50%{transform:scale(1.05)}}
+  .tips{display:flex;flex-direction:column;gap:6px;position:relative;font-size:14px;font-weight:600}
+  .tips span{background:#ffffffb0;border:2px solid var(--ink);border-radius:999px;padding:6px 12px}
   #startMute{font:600 14px var(--font);background:none;border:none;color:var(--ink);text-decoration:underline;opacity:.75;cursor:pointer;position:relative}
 
   /* ---------- Puntitos tipo stories ---------- */
@@ -171,10 +173,17 @@
   #toast{position:fixed;left:50%;top:70px;transform:translate(-50%,-20px);z-index:95;background:var(--ink);color:var(--paper);font-weight:800;
     padding:12px 18px;border-radius:14px;opacity:0;transition:all .35s ease;pointer-events:none;text-align:center;max-width:86vw}
   #toast.show{opacity:1;transform:translate(-50%,0)}
-  .tap-hint{font-size:12px;font-weight:600;opacity:.6}
+  .tap-hint{font-size:14px;font-weight:800;background:#ffffffa0;border:2px solid var(--ink);border-radius:999px;padding:5px 12px;animation:pulse 1.6s ease-in-out infinite}
 
   /* ---------- Pase VIP ---------- */
   #pase{display:none;flex-direction:column;align-items:center;gap:12px;margin-top:6px}
+  #pase .printing{font-weight:700;font-size:16px;animation:pulse 1.2s ease-in-out infinite}
+  #pase .slot{width:min(70vw,270px);height:14px;background:var(--ink);border-radius:8px;margin-bottom:-18px;position:relative;z-index:2}
+  #pase .cv{overflow:hidden;padding:0 8px 10px}
+  #pase .cv canvas{animation:imprimir 3.2s steps(16,end) both}
+  @keyframes imprimir{from{clip-path:inset(0 0 100% 0);transform:translateY(-100%)}to{clip-path:inset(0 0 0 0);transform:none}}
+  #pase .btns{opacity:0;transition:opacity .4s}
+  #pase.listo .btns{opacity:1}
   #pase canvas{width:min(62vw,240px);border-radius:16px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
   #pase .btns a,#pase .btns button{font:700 15px var(--font);padding:11px 14px;border-radius:12px;border:2px solid var(--ink);background:#ff5fa2;color:var(--ink);cursor:pointer;text-decoration:none}
 
@@ -197,7 +206,7 @@
   #quiz .row button.ghost{background:none;color:var(--paper)}
 
   /* ---------- ClarIA ---------- */
-  #iaBtn{position:fixed;right:12px;bottom:max(14px,env(safe-area-inset-bottom));z-index:60;font:800 15px var(--font);padding:10px 13px;border-radius:999px;
+  #iaBtn{position:fixed;right:12px;bottom:max(14px,env(safe-area-inset-bottom));z-index:60;font:800 17px var(--font);padding:13px 18px;border-radius:999px;
     border:3px solid var(--ink);background:#c6f432;color:var(--ink);box-shadow:4px 4px 0 var(--ink);cursor:pointer;display:none}
   #iaBtn.on{display:block;animation:pop2 .5s cubic-bezier(.2,.9,.25,1.4)}
   @keyframes pop2{from{transform:scale(.4);opacity:0}}
@@ -238,13 +247,18 @@
   <h1>Las Claras te están esperando<small>#LasClarasCumplen · 28</small></h1>
   <button id="start">Tocá para empezar 🔊</button>
   <button id="startMute">Entrar sin sonido</button>
+  <div class="tips">
+    <span>👆 Tocá la pantalla: hay sorpresas escondidas</span>
+    <span>✨ ¿Dudas? Preguntale a <b>ClarIA</b>, la Clara artificial</span>
+    <span>🤔 Al final: ¿qué Clara sos?</span>
+  </div>
 </div>
 
 <nav id="dots" class="hide" aria-label="Claras"></nav>
 <div id="toast"></div>
 
 <!-- ClarIA -->
-<button id="iaBtn">✨ ClarIA</button>
+<button id="iaBtn">✨ Preguntale a ClarIA</button>
 <div id="iaShade"></div>
 <section id="ia" aria-label="Chat con ClarIA">
   <header>
@@ -269,8 +283,10 @@
   <div class="grid" id="grid"></div>
   <h2>¿Por qué tantas? Porque <em>todas somos Clara.</em></h2>
   <p style="max-width:34ch;text-align:center;font-size:19px;line-height:1.35;opacity:.9">
-    Varias Claras (o momentos de Clara) en una sola Clara. ¡Completá el formulario para confirmar asistencia! <span style="opacity:.7">(te va a llegar por mail una invitación de Calendar con toda esta info junta)</span>
+    Distintos momentos de Clara, todos en una. Antes de confirmar, hacé el test 👇 y después completá el formulario <span style="opacity:.7">(te llega por mail la invitación de Calendar con toda la info)</span>
   </p>
+
+  <div id="quiz"></div>
 
   <div class="resumen">
     <div><small>Cuándo</small><b>Sábado 16 de enero</b></div>
@@ -299,6 +315,7 @@
     <label>¿Algo para decirle a las Claras? (opcional)
       <textarea name="mensaje" placeholder="Ej: llevo hielo / soy vegetariano / voy con alguien"></textarea>
     </label>
+    <input type="hidden" name="clara" id="claraTest">
     <p class="err" id="err"></p>
     <button class="go" type="submit">Mandar</button>
 
@@ -308,16 +325,16 @@
       <div class="btns" id="calBtns">
         <a id="gcal" target="_blank" rel="noopener">Google Calendar</a>
         <a id="ics" download="cumple-clara.ics">Apple / Outlook (.ics)</a>
-      </div>      </div>
+      </div>
       <div id="pase">
         <b style="font-size:20px">Tu pase VIP 🎟️</b>
+        <p class="printing" id="printing">🖨️ Esperá que se imprima tu pase VIP…</p>
+        <div class="slot"></div>
         <div class="cv"></div>
         <div class="btns"><a id="paseDl">Descargar</a><button type="button" id="paseSh">Compartir en historias</button></div>
       </div>
     </div>
   </form>
-
-  <div id="quiz"></div>
 
   <footer>Hecho con cariño por todas las Claras · 2027</footer>
 </section>
@@ -331,7 +348,7 @@ const EVENTO = {
   inicio: '2027-01-16T20:00:00-03:00',
   fin:    '2027-01-17T04:00:00-03:00',
   direccion: 'Gregorio Vélez 4280, Córdoba, Argentina',
-  detalle: 'Las Claras te esperan. Desde las 20 hs, con algo para comer.'
+  detalle: '¡Las Claras te esperan para festejar los 28! 🎉 Sábado 16 de enero desde las 20 hs en Gregorio Vélez 4280. #LasClarasCumplen'
 };
 
 // Subtítulos: lo que dice cada Clara en su video. En false no se muestran (solo la info).
@@ -612,7 +629,7 @@ function lluvia(emojis, n = 36) {
 const taps = new Map();
 sections.forEach((s, i) => {
   const hint = document.createElement('span');
-  hint.className = 'tap-hint'; hint.textContent = 'tocá la pantalla 👆';
+  hint.className = 'tap-hint'; hint.textContent = '👆 tocá la pantalla: hay sorpresas';
   if (i === 0) s.querySelector('.card').after(hint);
   s.addEventListener('click', ev => {
     if (ev.target.closest('a,button')) return;
@@ -687,8 +704,11 @@ async function pase(nombre) {
 }
 async function mostrarPase(nombre) {
   const box = $('#pase'); if (!box) return;
+  box.style.display = 'flex';
   const cv = await pase(nombre);
+  await new Promise(r => setTimeout(r, 900));
   box.querySelector('.cv').replaceChildren(cv);
+  setTimeout(() => { box.classList.add('listo'); $('#printing').textContent = '¡Listo! Ya podés descargarlo o compartirlo 🎟️'; $('#printing').style.animation = 'none'; }, 3300);
   let url = '';
   try { url = cv.toDataURL('image/jpeg', .9); } catch (e) {}
   const dl = box.querySelector('#paseDl'); dl.href = url; dl.download = 'pase-vip-las-claras.jpg';
@@ -729,7 +749,7 @@ const PREGUNTAS = [
     ['Partido y después algo rico', { squash: 2, natural: 1 }],
     ['Libro, mate y silencio', { lectora: 2, uni: 1 }],
     ['Maratón de sagas con mantita', { potter: 2, compu: 1 }],
-    ['Recital y gritar hasta quedarme sin voz', { jonas: 2, beatlera: 1 }]] },
+    ['Recital y gritar hasta quedarme sin voz', { jonas: 2, beatlera: 2 }]] },
   { q: '¿Qué no puede faltar en tu mochila?', a: [
     ['Auriculares', { beatlera: 1, jonas: 1, compu: 1 }],
     ['Apuntes y resaltadores', { uni: 2 }],
@@ -752,10 +772,10 @@ const PREGUNTAS = [
     ['Aparezco de la nada ✨', { potter: 1, compu: 1 }]] },
 ];
 const quiz = $('#quiz');
-let qi = 0, pts = {};
+let qi = 0, pts = {}, respuestas = [];
 function quizInicio() {
-  qi = 0; pts = {};
-  quiz.innerHTML = `<h3>¿Qué Clara sos? 🤔</h3><p style="font-size:17px;opacity:.9">5 preguntas, cero presión. Descubrí con qué Clara te identificás.</p>
+  qi = 0; pts = {}; respuestas = [];
+  quiz.innerHTML = `<h3>Hacé el test y averiguá qué Clara sos 🤔</h3><p style="font-size:17px;opacity:.9">5 preguntas, cero presión.</p>
     <div class="row"><button id="qGo">Empezar</button></div>`;
   $('#qGo').onclick = quizPregunta;
 }
@@ -766,7 +786,7 @@ function quizPregunta() {
   const box = quiz.querySelector('.ans');
   P.a.forEach(([txt, sc]) => {
     const b = document.createElement('button'); b.textContent = txt;
-    b.onclick = () => { for (const k in sc) pts[k] = (pts[k] || 0) + sc[k]; qi++; qi < PREGUNTAS.length ? quizPregunta() : quizFin(); };
+    b.onclick = () => { respuestas.push(txt); for (const k in sc) pts[k] = (pts[k] || 0) + sc[k]; qi++; qi < PREGUNTAS.length ? quizPregunta() : quizFin(); };
     box.appendChild(b);
   });
 }
@@ -779,6 +799,8 @@ function quizFin() {
     <div class="pic" style="background:${R.bg || '#fff'}">${pic}</div><b>${R.n}</b><p>${R.t}</p>
     <div class="row"><button id="qSh">Compartir resultado</button><button class="ghost" id="qAg">Hacerlo de nuevo</button></div></div>`;
   lluvia(['💛', '✨', '🎉'], 20);
+  $('#claraTest').value = R.n;
+  if (SCRIPT_URL) fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ accion: 'test', resultado: R.n, respuestas: respuestas.join(' | ') }) }).catch(() => {});
   $('#qAg').onclick = quizInicio;
   $('#qSh').onclick = async () => {
     const txt = `Hice el test de las Claras y soy ${R.n} 😂 #LasClarasCumplen`;
@@ -815,19 +837,24 @@ function respuestaLocal(q) {
   if (/confirm|formulario|invitaci/.test(q)) return 'Bajá hasta el final, completá el formulario y te llega la invitación de Calendar al mail 💌';
   return 'Uy, en este momento no puedo responder eso 😅 Preguntale directo a Clara por WhatsApp.';
 }
+let esperando = false;
 async function preguntar(txt) {
-  txt = txt.trim(); if (!txt) return;
+  txt = txt.trim(); if (!txt || esperando) return;
   $('#iaSug').innerHTML = '';
   burbuja(txt, 'me'); iaIn.value = '';
   historial.push({ role: 'user', text: txt });
-  const t = burbuja('ClarIA está escribiendo…', 'bot typing');
+  const t = burbuja('ClarIA está pensando', 'bot typing');
+  let n = 0; const anim = setInterval(() => { t.textContent = 'ClarIA está pensando' + '.'.repeat(n++ % 4); }, 400);
+  esperando = true; $('#iaForm button').disabled = true;
   let resp;
   try {
     if (!SCRIPT_URL) throw 0;
-    const r = await fetch(SCRIPT_URL, { method: 'POST', body: new URLSearchParams({ accion: 'chat', historial: JSON.stringify(historial.slice(-10)) }) });
-    const j = await r.json();
+    const ctrl = new AbortController(); const to = setTimeout(() => ctrl.abort(), 25000);
+    const r = await fetch(SCRIPT_URL, { method: 'POST', signal: ctrl.signal, body: new URLSearchParams({ accion: 'chat', historial: JSON.stringify(historial.slice(-10)) }) });
+    const j = await r.json(); clearTimeout(to);
     resp = j.ok && j.respuesta ? j.respuesta : respuestaLocal(txt);
   } catch (e) { resp = respuestaLocal(txt); }
+  clearInterval(anim); esperando = false; $('#iaForm button').disabled = false;
   t.remove(); burbuja(resp, 'bot');
   historial.push({ role: 'model', text: resp });
 }
