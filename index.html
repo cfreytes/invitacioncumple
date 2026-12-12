@@ -136,9 +136,130 @@
     *{transition:none!important;animation:none!important}
     .tag,.card,.bubble,.chip,.hint{opacity:1!important;transform:none!important}
   }
+
+  /* =================== EXTRAS =================== */
+  /* ---------- Pantalla de inicio ---------- */
+  #intro{
+    position:fixed;inset:0;z-index:100;background:#ff5fa2;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:26px;padding:30px 22px;text-align:center;
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  #intro::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,#0000 0 22px,#ffffff16 22px 44px);pointer-events:none}
+  #intro.bye{opacity:0;transform:scale(1.06);pointer-events:none}
+  .fan{position:relative;width:250px;height:250px}
+  .fan img{position:absolute;left:50%;top:50%;width:118px;aspect-ratio:9/16;object-fit:cover;border:3px solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 var(--ink);background:#000;
+    transform:translate(-50%,-50%) rotate(var(--r)) translateX(var(--x));animation:pop .7s cubic-bezier(.2,.9,.25,1.4) both;animation-delay:var(--d)}
+  @keyframes pop{from{opacity:0;transform:translate(-50%,-30%) rotate(0) translateX(0) scale(.6)}}
+  #intro h1{font-size:clamp(38px,11vw,58px);font-weight:800;line-height:.95;letter-spacing:-1px;position:relative}
+  #intro h1 small{display:block;font-size:.42em;font-weight:600;letter-spacing:0;margin-top:10px}
+  #start{font:800 21px var(--font);padding:17px 28px;border-radius:999px;border:3px solid var(--ink);background:var(--paper);color:var(--ink);
+    box-shadow:5px 5px 0 var(--ink);cursor:pointer;position:relative;animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{50%{transform:scale(1.05)}}
+  #startMute{font:600 14px var(--font);background:none;border:none;color:var(--ink);text-decoration:underline;opacity:.75;cursor:pointer;position:relative}
+
+  /* ---------- Puntitos tipo stories ---------- */
+  #dots{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:9px}
+  #dots button{width:10px;height:10px;border-radius:99px;border:2px solid var(--ink);background:#ffffff99;padding:0;cursor:pointer;transition:all .3s ease}
+  #dots button.act{height:26px;background:var(--ink)}
+  #dots.hide{opacity:0;pointer-events:none}
+
+  /* ---------- Reacciones y easter egg ---------- */
+  .float{position:fixed;z-index:90;pointer-events:none;font-size:34px;animation:up 1.4s ease-out forwards;transform:translate(-50%,-50%)}
+  @keyframes up{to{transform:translate(calc(-50% + var(--dx)),-260px) scale(1.4) rotate(var(--rot));opacity:0}}
+  .rain{position:fixed;top:-60px;z-index:90;pointer-events:none;font-size:var(--s);animation:fall var(--t) linear forwards}
+  @keyframes fall{to{transform:translateY(115vh) rotate(360deg)}}
+  #toast{position:fixed;left:50%;top:70px;transform:translate(-50%,-20px);z-index:95;background:var(--ink);color:var(--paper);font-weight:800;
+    padding:12px 18px;border-radius:14px;opacity:0;transition:all .35s ease;pointer-events:none;text-align:center;max-width:86vw}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  .tap-hint{font-size:12px;font-weight:600;opacity:.6}
+
+  /* ---------- Pase VIP ---------- */
+  #pase{display:none;flex-direction:column;align-items:center;gap:12px;margin-top:6px}
+  #pase canvas{width:min(62vw,240px);border-radius:16px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+  #pase .btns a,#pase .btns button{font:700 15px var(--font);padding:11px 14px;border-radius:12px;border:2px solid var(--ink);background:#ff5fa2;color:var(--ink);cursor:pointer;text-decoration:none}
+
+  /* ---------- ¿Qué Clara sos? ---------- */
+  #quiz{width:min(92vw,520px);background:#7b3fe4;color:var(--paper);border-radius:24px;padding:24px;border:3px solid var(--paper);display:flex;flex-direction:column;gap:16px}
+  #quiz h3{font-size:28px;font-weight:800;line-height:1}
+  #quiz .q{font-size:20px;font-weight:700;line-height:1.2}
+  #quiz .bar{height:6px;background:#ffffff30;border-radius:9px;overflow:hidden}
+  #quiz .bar i{display:block;height:100%;background:var(--paper);transition:width .4s ease}
+  #quiz .ans{display:flex;flex-direction:column;gap:9px}
+  #quiz .ans button{font:600 17px var(--font);text-align:left;padding:13px 15px;border-radius:14px;border:2px solid var(--paper);background:#ffffff14;color:var(--paper);cursor:pointer}
+  #quiz .ans button:active{background:var(--paper);color:var(--ink)}
+  #quiz .res{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+  #quiz .res .pic{width:150px;aspect-ratio:9/16;border-radius:16px;border:3px solid var(--paper);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:64px;box-shadow:5px 5px 0 var(--ink)}
+  #quiz .res .pic img{width:100%;height:100%;object-fit:cover}
+  #quiz .res b{font-size:30px;line-height:1}
+  #quiz .res p{font-size:17px;line-height:1.35;opacity:.95}
+  #quiz .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  #quiz .row button{font:700 15px var(--font);padding:11px 14px;border-radius:12px;border:2px solid var(--paper);background:var(--paper);color:var(--ink);cursor:pointer}
+  #quiz .row button.ghost{background:none;color:var(--paper)}
+
+  /* ---------- ClarIA ---------- */
+  #iaBtn{position:fixed;right:12px;bottom:max(14px,env(safe-area-inset-bottom));z-index:60;font:800 15px var(--font);padding:10px 13px;border-radius:999px;
+    border:3px solid var(--ink);background:#c6f432;color:var(--ink);box-shadow:4px 4px 0 var(--ink);cursor:pointer;display:none}
+  #iaBtn.on{display:block;animation:pop2 .5s cubic-bezier(.2,.9,.25,1.4)}
+  @keyframes pop2{from{transform:scale(.4);opacity:0}}
+  #ia{position:fixed;inset:auto 0 0 0;height:min(78svh,620px);z-index:110;background:var(--paper);color:var(--ink);border-radius:24px 24px 0 0;
+    border:3px solid var(--ink);border-bottom:none;display:flex;flex-direction:column;transform:translateY(105%);transition:transform .4s cubic-bezier(.2,.9,.25,1);
+    max-width:560px;margin:0 auto}
+  #ia.open{transform:none}
+  #ia header{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:2px solid var(--ink)}
+  #ia header .av{width:42px;height:42px;border-radius:50%;overflow:hidden;border:2px solid var(--ink);flex:none;background:#c6f432}
+  #ia header .av img{width:100%;height:160%;object-fit:cover;object-position:50% 0}
+  #ia header b{font-size:19px;display:block;line-height:1}
+  #ia header small{font-size:13px;opacity:.65}
+  #ia header button{margin-left:auto;font:800 20px var(--font);background:none;border:none;cursor:pointer;padding:6px 10px}
+  #iaMsgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+  .msg{max-width:84%;padding:11px 14px;border-radius:18px;font-size:16px;line-height:1.35;white-space:pre-wrap;word-wrap:break-word}
+  .msg.bot{background:#fff;border:2px solid var(--ink);align-self:flex-start;border-bottom-left-radius:6px}
+  .msg.me{background:var(--ink);color:var(--paper);align-self:flex-end;border-bottom-right-radius:6px}
+  .msg.typing{opacity:.6}
+  #iaSug{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px;flex:none}
+  #iaSug button{flex:none;font:600 14px var(--font);padding:8px 12px;border-radius:999px;border:2px solid var(--ink);background:#fff;cursor:pointer;white-space:nowrap}
+  #iaForm{display:flex;flex-direction:row;width:auto;background:none;color:inherit;border:none;border-top:2px solid var(--ink);border-radius:0;gap:8px;padding:12px 14px max(12px,env(safe-area-inset-bottom))}
+  #iaForm input{flex:1;font:500 16px var(--font);padding:12px 14px;border-radius:14px;border:2px solid var(--ink);min-width:0}
+  #iaForm button{font:800 16px var(--font);padding:0 16px;box-shadow:none;border-radius:14px;border:none;background:var(--ink);color:var(--paper);cursor:pointer}
+  #iaShade{position:fixed;inset:0;background:#0007;z-index:105;opacity:0;pointer-events:none;transition:opacity .3s}
+  #iaShade.open{opacity:1;pointer-events:auto}
 </style>
 </head>
 <body>
+<!-- Pantalla de inicio -->
+<div id="intro">
+  <div class="fan">
+    <img src="media/clara-rastas.jpg" alt="" style="--r:-22deg;--x:-70px;--d:.05s">
+    <img src="media/clara-squash.jpg" alt="" style="--r:22deg;--x:70px;--d:.15s">
+    <img src="media/clara-potter.jpg" alt="" style="--r:-10deg;--x:-34px;--d:.25s">
+    <img src="media/clara-uni.jpg" alt="" style="--r:10deg;--x:34px;--d:.35s">
+    <img src="media/clara-neutra.jpg" alt="" style="--r:0deg;--x:0px;--d:.45s">
+  </div>
+  <h1>Las Claras te están esperando<small>#LasClarasCumplen · 28</small></h1>
+  <button id="start">Tocá para empezar 🔊</button>
+  <button id="startMute">Entrar sin sonido</button>
+</div>
+
+<nav id="dots" class="hide" aria-label="Claras"></nav>
+<div id="toast"></div>
+
+<!-- ClarIA -->
+<button id="iaBtn">✨ ClarIA</button>
+<div id="iaShade"></div>
+<section id="ia" aria-label="Chat con ClarIA">
+  <header>
+    <div class="av"><img src="media/clara-neutra.jpg" alt=""></div>
+    <div><b>ClarIA</b><small>la Clara artificial · responde dudas del cumple</small></div>
+    <button id="iaClose" aria-label="Cerrar">✕</button>
+  </header>
+  <div id="iaMsgs"></div>
+  <div id="iaSug"></div>
+  <form id="iaForm">
+    <input id="iaIn" maxlength="300" placeholder="Escribile a ClarIA…" autocomplete="off">
+    <button>Enviar</button>
+  </form>
+</section>
+
 
 <button id="sound" aria-pressed="false">🔇 Activar sonido</button>
 <div id="progress"></div>
@@ -160,7 +281,6 @@
   <form id="rsvp" novalidate>
     <div class="ask">
       <h3>¿Venís? 🎉</h3>
-      <p class="sub">Te mandamos la invitación al mail.</p>
     </div>
     <label>Tu nombre
       <input type="text" name="nombre" autocomplete="name" required>
@@ -188,9 +308,16 @@
       <div class="btns" id="calBtns">
         <a id="gcal" target="_blank" rel="noopener">Google Calendar</a>
         <a id="ics" download="cumple-clara.ics">Apple / Outlook (.ics)</a>
+      </div>      </div>
+      <div id="pase">
+        <b style="font-size:20px">Tu pase VIP 🎟️</b>
+        <div class="cv"></div>
+        <div class="btns"><a id="paseDl">Descargar</a><button type="button" id="paseSh">Compartir en historias</button></div>
       </div>
     </div>
   </form>
+
+  <div id="quiz"></div>
 
   <footer>Hecho con cariño por todas las Claras · 2027</footer>
 </section>
@@ -379,6 +506,7 @@ form.addEventListener('submit', async ev => {
       await new Promise(r => setTimeout(r, 600)); // modo prueba
     }
     const asis = data.get('asistencia');
+    if (window.onRSVP) setTimeout(() => window.onRSVP(nombre, asis), 300);
     form.querySelectorAll(':scope > :not(.ok)').forEach(el => el.style.display = 'none');
     const ok = document.getElementById('ok');
     ok.style.display = 'flex';
@@ -395,6 +523,315 @@ form.addEventListener('submit', async ev => {
   }
 });
 function showErr(m) { err.textContent = m; err.style.display = 'block'; }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+/* =========================================================
+   EXTRAS: inicio, puntitos, reacciones, easter eggs, confetti,
+   pase VIP, ¿Qué Clara sos? y ClarIA
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const sections = [...document.querySelectorAll('.clara')];
+
+/* ---------- Pantalla de inicio ---------- */
+function entrar(conSonido) {
+  soundOn = conSonido;
+  soundBtn.setAttribute('aria-pressed', soundOn);
+  soundBtn.textContent = soundOn ? '🔊 Sonido activado' : '🔇 Activar sonido';
+  // "Desbloquear" todos los videos dentro del toque (necesario en iPhone)
+  document.querySelectorAll('.clara video').forEach(v => {
+    v.muted = true;
+    const p = v.play();
+    if (p) p.then(() => { if (!v.closest('.clara').classList.contains('visible')) v.pause(); }).catch(() => {});
+  });
+  const vis = document.querySelector('.clara.visible video');
+  if (vis) { vis.currentTime = 0; vis.muted = !soundOn; vis.play().catch(() => {}); }
+  $('#intro').classList.add('bye');
+  setTimeout(() => $('#intro').remove(), 700);
+  $('#dots').classList.remove('hide');
+  $('#iaBtn').classList.add('on');
+}
+$('#start').onclick = () => entrar(true);
+$('#startMute').onclick = () => entrar(false);
+
+/* ---------- Puntitos tipo stories ---------- */
+const dots = $('#dots');
+sections.forEach((s, i) => {
+  const b = document.createElement('button');
+  b.setAttribute('aria-label', 'Ir a ' + CLARAS[i].nombre);
+  b.onclick = () => s.scrollIntoView({ behavior: 'smooth' });
+  dots.appendChild(b);
+});
+const finalSec = document.getElementById('final');
+const dotObs = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const i = sections.indexOf(e.target);
+  [...dots.children].forEach((d, k) => d.classList.toggle('act', k === i));
+  dots.style.opacity = i === -1 ? 0 : 1;
+}), { threshold: 0.55 });
+sections.forEach(s => dotObs.observe(s));
+dotObs.observe(finalSec);
+
+/* ---------- Toast ---------- */
+let toastT;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+/* ---------- Reacciones + easter eggs ---------- */
+const REACC = ['💛', '🎉', '😂', '🔥', '✨', '🥳'];
+const EGGS = [
+  { emojis: ['💛', '🎂', '🎉'], msg: '¡Encontraste el secreto de la Clara natural! 🎂' },
+  { emojis: ['🎾', '🏆', '💦'], msg: '¡Punto para vos! 🎾' },
+  { emojis: ['☮️', '🎶', '🌈'], msg: 'Shhh… de esta era no se habla 🤫' },
+  { emojis: ['🎓', '📚', '🧉'], msg: '¡Aprobado con 10! 🎓' },
+  { emojis: ['🥁', '✌️', '🇦🇷'], msg: '¡Se adelantó la columna! ✌️' },
+  { emojis: ['⚡', '🪄', '🦉'], msg: '¡Travesura realizada! 🪄' },
+  { emojis: ['🎈', '🥳', '💃'], msg: '¡Ahora sí: a confirmar! 🥳' },
+];
+function flotar(x, y, emoji) {
+  const e = document.createElement('div');
+  e.className = 'float'; e.textContent = emoji;
+  e.style.left = x + 'px'; e.style.top = y + 'px';
+  e.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px');
+  e.style.setProperty('--rot', (Math.random() * 60 - 30) + 'deg');
+  document.body.appendChild(e); setTimeout(() => e.remove(), 1500);
+}
+function lluvia(emojis, n = 36) {
+  for (let k = 0; k < n; k++) {
+    const e = document.createElement('div');
+    e.className = 'rain'; e.textContent = emojis[k % emojis.length];
+    e.style.left = Math.random() * 100 + 'vw';
+    e.style.setProperty('--s', (24 + Math.random() * 26) + 'px');
+    e.style.setProperty('--t', (2 + Math.random() * 2) + 's');
+    e.style.animationDelay = Math.random() * 1.2 + 's';
+    document.body.appendChild(e); setTimeout(() => e.remove(), 5000);
+  }
+}
+const taps = new Map();
+sections.forEach((s, i) => {
+  const hint = document.createElement('span');
+  hint.className = 'tap-hint'; hint.textContent = 'tocá la pantalla 👆';
+  if (i === 0) s.querySelector('.card').after(hint);
+  s.addEventListener('click', ev => {
+    if (ev.target.closest('a,button')) return;
+    flotar(ev.clientX, ev.clientY, REACC[Math.floor(Math.random() * REACC.length)]);
+    const now = Date.now();
+    const arr = (taps.get(i) || []).filter(t => now - t < 2500); arr.push(now); taps.set(i, arr);
+    if (arr.length === 5) { const egg = EGGS[i] || EGGS[0]; lluvia(egg.emojis); toast(egg.msg); taps.set(i, []); }
+  });
+});
+
+/* ---------- Confetti ---------- */
+function confettiYa() {
+  if (window.confetti) {
+    const c = ['#ff5fa2', '#c6f432', '#4d7cff', '#ffe14d', '#7b3fe4', '#ffffff'];
+    confetti({ particleCount: 140, spread: 90, origin: { y: .7 }, colors: c });
+    setTimeout(() => confetti({ particleCount: 80, angle: 60, spread: 70, origin: { x: 0, y: .8 }, colors: c }), 250);
+    setTimeout(() => confetti({ particleCount: 80, angle: 120, spread: 70, origin: { x: 1, y: .8 }, colors: c }), 400);
+  } else {
+    lluvia(['🎉', '🥳', '💛', '✨'], 50);
+  }
+}
+
+/* ---------- Pase VIP personalizado ---------- */
+function cargarImg(src) {
+  return new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = src; });
+}
+function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
+async function pase(nombre) {
+  await (document.fonts ? document.fonts.ready : Promise.resolve());
+  const W = 1080, H = 1920, cv = document.createElement('canvas');
+  cv.width = W; cv.height = H; const g = cv.getContext('2d');
+  const F = w => `${w} ${'"Bricolage Grotesque", system-ui, sans-serif'}`;
+  g.fillStyle = '#ff5fa2'; g.fillRect(0, 0, W, H);
+  g.save(); g.globalAlpha = .1; g.fillStyle = '#fff';
+  for (let k = -H; k < W + H; k += 90) { g.beginPath(); g.moveTo(k, 0); g.lineTo(k + 45, 0); g.lineTo(k + 45 - H, H); g.lineTo(k - H, H); g.fill(); }
+  g.restore();
+  // fotos en abanico
+  const fotos = ['clara-rastas', 'clara-squash', 'clara-potter', 'clara-uni', 'clara-neutra'];
+  const pos = [[-18, -230], [18, 230], [-8, -115], [8, 115], [0, 0]];
+  for (let k = 0; k < fotos.length; k++) {
+    const im = await cargarImg('media/' + fotos[k] + '.jpg'); if (!im) continue;
+    const w = 330, h = 587;
+    g.save(); g.translate(W / 2 + pos[k][1], 640); g.rotate(pos[k][0] * Math.PI / 180);
+    g.fillStyle = '#121212'; rr(g, -w / 2 + 14, -h / 2 + 14, w, h, 30); g.fill();
+    g.save(); rr(g, -w / 2, -h / 2, w, h, 30); g.clip();
+    const s = Math.max(w / im.width, h / im.height);
+    g.drawImage(im, -im.width * s / 2, -im.height * s / 2, im.width * s, im.height * s); g.restore();
+    g.lineWidth = 8; g.strokeStyle = '#121212'; rr(g, -w / 2, -h / 2, w, h, 30); g.stroke();
+    g.restore();
+  }
+  // tarjeta
+  g.fillStyle = '#121212'; rr(g, 104, 1034, 880, 760, 44); g.fill();
+  g.fillStyle = '#fffaf0'; rr(g, 90, 1020, 880, 760, 44); g.fill();
+  g.lineWidth = 8; g.strokeStyle = '#121212'; g.stroke();
+  g.fillStyle = '#121212'; g.textAlign = 'center';
+  g.font = F('800 54px'); g.fillText('PASE VIP · LAS CLARAS', W / 2 - 14, 1120);
+  let size = 130; g.font = F('800 ' + size + 'px');
+  while (g.measureText(nombre).width > 780 && size > 60) { size -= 6; g.font = F('800 ' + size + 'px'); }
+  g.fillStyle = '#ff3d7f'; g.fillText(nombre, W / 2 - 14, 1270);
+  g.fillStyle = '#121212'; g.font = F('600 46px'); g.fillText('¡viene al cumple 28 de Clara!', W / 2 - 14, 1350);
+  const chips = [['Sáb 16 de enero', '#121212', '#fffaf0'], ['Desde las 20 hs', '#c6f432', '#121212']];
+  g.font = F('800 52px'); let cx = W / 2 - 14 - (g.measureText(chips[0][0]).width + g.measureText(chips[1][0]).width + 140) / 2;
+  chips.forEach(([t, bg, fg]) => {
+    const w = g.measureText(t).width + 60;
+    g.fillStyle = bg; rr(g, cx, 1410, w, 92, 22); g.fill(); g.lineWidth = 6; g.strokeStyle = '#121212'; g.stroke();
+    g.fillStyle = fg; g.textAlign = 'left'; g.fillText(t, cx + 30, 1474); cx += w + 20;
+  });
+  g.textAlign = 'center'; g.fillStyle = '#121212'; g.font = F('600 44px'); g.fillText('📍 Gregorio Vélez 4280', W / 2 - 14, 1590);
+  g.font = F('800 62px'); g.fillStyle = '#ff3d7f'; g.fillText('#LasClarasCumplen', W / 2 - 14, 1700);
+  g.fillStyle = '#121212'; g.font = F('800 72px'); g.fillText('Las Claras te esperan', W / 2, 190);
+  return cv;
+}
+async function mostrarPase(nombre) {
+  const box = $('#pase'); if (!box) return;
+  const cv = await pase(nombre);
+  box.querySelector('.cv').replaceChildren(cv);
+  let url = '';
+  try { url = cv.toDataURL('image/jpeg', .9); } catch (e) {}
+  const dl = box.querySelector('#paseDl'); dl.href = url; dl.download = 'pase-vip-las-claras.jpg';
+  if (!url) box.querySelector('.btns').style.display = 'none';
+  const sh = box.querySelector('#paseSh');
+  sh.onclick = async () => {
+    try {
+      const blob = await (await fetch(url)).blob();
+      const file = new File([blob], 'pase-vip-las-claras.jpg', { type: 'image/jpeg' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file], text: '¡Voy al cumple! #LasClarasCumplen' });
+      else dl.click();
+    } catch (e) {}
+  };
+  box.style.display = 'flex';
+}
+
+/* Lo llama el formulario cuando se envía bien */
+window.onRSVP = (nombre, asistencia) => {
+  if (asistencia === 'si') { confettiYa(); mostrarPase(nombre); }
+  else if (asistencia === 'capaz') { lluvia(['🤞', '🙏', '💛'], 24); mostrarPase(nombre); }
+};
+
+/* ---------- ¿Qué Clara sos? ---------- */
+const RESULTADOS = {
+  natural:   { n: 'Clara natural', img: 'media/clara-neutra.jpg', t: 'Tranqui, auténtica y siempre con una sonrisa. Sos la base de todas las Claras: sin vos no hay cumple.' },
+  squash:    { n: 'Clara squash', img: 'media/clara-squash.jpg', t: 'Energía pura. No parás nunca y siempre devolvés la pelota. Seguro llegás puntual y con hambre.' },
+  rastas:    { n: 'Clara rastas', img: 'media/clara-rastas.jpg', t: 'Audaz y libre. Tuviste una era que no se nombra… y no te arrepentís de nada.' },
+  uni:       { n: 'Clara universitaria', img: 'media/clara-uni.jpg', t: 'Aplicada, constante y con el mate siempre cargado. Rendiste mil finales y los volverías a rendir.' },
+  militante: { n: 'Clara militante', img: 'media/clara-militante.jpg', t: 'Convicción y bombo. Donde hay una causa, ahí estás vos, adelante de la columna.' },
+  potter:    { n: 'Clara potterhead', img: 'media/clara-potter.jpg', t: 'Mágica y soñadora. Todavía esperás tu carta… y mientras tanto, la travesura sigue.' },
+  lectora:   { n: 'Clara lectora', img: 'media/clara-tolstoi.jpg', t: 'Profunda e intensa. Un libro de 1.200 páginas no te asusta, te entusiasma.' },
+  compu:     { n: 'Clara de la compu', img: 'media/clara-nerd.jpg', t: 'Resolutiva y un poco hacker. Si algo no anda, lo arreglás vos (y con atajos de teclado).' },
+  beatlera:  { n: 'Clara beatlera', emoji: '🎸', bg: '#ffb020', t: 'Clásica y eterna. Tenés una canción para cada momento, y casi todas son de los 60.' },
+  jonas:     { n: 'Clara fan de los Jonas', emoji: '🎤', bg: '#ff3d7f', t: 'Tu adolescente interior sigue vivo y canta a los gritos. Y está perfecto.' },
+};
+const PREGUNTAS = [
+  { q: 'Tu plan ideal de sábado:', a: [
+    ['Partido y después algo rico', { squash: 2, natural: 1 }],
+    ['Libro, mate y silencio', { lectora: 2, uni: 1 }],
+    ['Maratón de sagas con mantita', { potter: 2, compu: 1 }],
+    ['Recital y gritar hasta quedarme sin voz', { jonas: 2, beatlera: 1 }]] },
+  { q: '¿Qué no puede faltar en tu mochila?', a: [
+    ['Auriculares', { beatlera: 1, jonas: 1, compu: 1 }],
+    ['Apuntes y resaltadores', { uni: 2 }],
+    ['Un libro gordo', { lectora: 2 }],
+    ['Una bandera', { militante: 2 }]] },
+  { q: 'Elegí un superpoder:', a: [
+    ['Teletransportarme', { potter: 2 }],
+    ['Cero resaca, siempre', { rastas: 2 }],
+    ['Hackear cualquier cosa', { compu: 2 }],
+    ['Convencer a cualquiera', { militante: 2, uni: 1 }]] },
+  { q: 'En el karaoke elegís…', a: [
+    ['Un clásico de los 60', { beatlera: 2 }],
+    ['El hit de mi adolescencia', { jonas: 2 }],
+    ['Algo de reggae', { rastas: 2 }],
+    ['Yo no canto, aplaudo', { natural: 2, lectora: 1 }]] },
+  { q: '¿Cómo llegás al cumple?', a: [
+    ['Puntual, obvio', { squash: 1, uni: 1 }],
+    ['Tarde pero con onda', { rastas: 1, natural: 1 }],
+    ['Con la columna y el bombo', { militante: 2 }],
+    ['Aparezco de la nada ✨', { potter: 1, compu: 1 }]] },
+];
+const quiz = $('#quiz');
+let qi = 0, pts = {};
+function quizInicio() {
+  qi = 0; pts = {};
+  quiz.innerHTML = `<h3>¿Qué Clara sos? 🤔</h3><p style="font-size:17px;opacity:.9">5 preguntas, cero presión. Descubrí con qué Clara te identificás.</p>
+    <div class="row"><button id="qGo">Empezar</button></div>`;
+  $('#qGo').onclick = quizPregunta;
+}
+function quizPregunta() {
+  const P = PREGUNTAS[qi];
+  quiz.innerHTML = `<div class="bar"><i style="width:${qi / PREGUNTAS.length * 100}%"></i></div>
+    <div class="q">${P.q}</div><div class="ans"></div>`;
+  const box = quiz.querySelector('.ans');
+  P.a.forEach(([txt, sc]) => {
+    const b = document.createElement('button'); b.textContent = txt;
+    b.onclick = () => { for (const k in sc) pts[k] = (pts[k] || 0) + sc[k]; qi++; qi < PREGUNTAS.length ? quizPregunta() : quizFin(); };
+    box.appendChild(b);
+  });
+}
+function quizFin() {
+  const orden = Object.keys(RESULTADOS);
+  const k = orden.reduce((best, x) => (pts[x] || 0) > (pts[best] || 0) ? x : best, 'natural');
+  const R = RESULTADOS[k];
+  const pic = R.img ? `<img src="${R.img}" alt="" onerror="this.parentNode.textContent='💛'">` : R.emoji;
+  quiz.innerHTML = `<div class="res"><span style="font-weight:600;opacity:.8">Sos…</span>
+    <div class="pic" style="background:${R.bg || '#fff'}">${pic}</div><b>${R.n}</b><p>${R.t}</p>
+    <div class="row"><button id="qSh">Compartir resultado</button><button class="ghost" id="qAg">Hacerlo de nuevo</button></div></div>`;
+  lluvia(['💛', '✨', '🎉'], 20);
+  $('#qAg').onclick = quizInicio;
+  $('#qSh').onclick = async () => {
+    const txt = `Hice el test de las Claras y soy ${R.n} 😂 #LasClarasCumplen`;
+    try { if (navigator.share) await navigator.share({ text: txt, url: location.href.split('?')[0] }); else { await navigator.clipboard.writeText(txt + ' ' + location.href.split('?')[0]); toast('¡Copiado! Pegalo donde quieras'); } } catch (e) {}
+  };
+}
+if (quiz) quizInicio();
+
+/* ---------- ClarIA ---------- */
+const ia = $('#ia'), shade = $('#iaShade'), msgs = $('#iaMsgs'), iaIn = $('#iaIn');
+let historial = [];
+const SUGERENCIAS = ['¿Puedo llevar a alguien?', '¿Qué llevo?', '¿Hasta qué hora es?', '¿Cómo llego?', 'Contame de las Claras'];
+function burbuja(txt, quien) {
+  const d = document.createElement('div'); d.className = 'msg ' + quien; d.textContent = txt;
+  msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d;
+}
+function abrirIA() {
+  ia.classList.add('open'); shade.classList.add('open');
+  if (!msgs.children.length) {
+    burbuja('¡Hola! Soy ClarIA, la Clara artificial 🤖✨\nPreguntame lo que quieras del cumple y te respondo al toque.', 'bot');
+    $('#iaSug').innerHTML = '';
+    SUGERENCIAS.forEach(s => { const b = document.createElement('button'); b.type = 'button'; b.textContent = s; b.onclick = () => preguntar(s); $('#iaSug').appendChild(b); });
+  }
+  setTimeout(() => iaIn.focus(), 350);
+}
+function cerrarIA() { ia.classList.remove('open'); shade.classList.remove('open'); }
+$('#iaBtn').onclick = abrirIA; $('#iaClose').onclick = cerrarIA; shade.onclick = cerrarIA;
+
+// Respuestas de emergencia si la IA no está disponible
+function respuestaLocal(q) {
+  q = q.toLowerCase();
+  if (/hora|cu[aá]ndo|d[ií]a|fecha/.test(q)) return 'Es el sábado 16 de enero. Cada uno llega cuando puede, pero Clara te espera desde las 20 hs 🕗';
+  if (/d[oó]nde|direcci|llego|lugar|maps/.test(q)) return 'En Gregorio Vélez 4280. Arriba tenés el botón que abre Google Maps 📍';
+  if (/confirm|formulario|invitaci/.test(q)) return 'Bajá hasta el final, completá el formulario y te llega la invitación de Calendar al mail 💌';
+  return 'Uy, en este momento no puedo responder eso 😅 Preguntale directo a Clara por WhatsApp.';
+}
+async function preguntar(txt) {
+  txt = txt.trim(); if (!txt) return;
+  $('#iaSug').innerHTML = '';
+  burbuja(txt, 'me'); iaIn.value = '';
+  historial.push({ role: 'user', text: txt });
+  const t = burbuja('ClarIA está escribiendo…', 'bot typing');
+  let resp;
+  try {
+    if (!SCRIPT_URL) throw 0;
+    const r = await fetch(SCRIPT_URL, { method: 'POST', body: new URLSearchParams({ accion: 'chat', historial: JSON.stringify(historial.slice(-10)) }) });
+    const j = await r.json();
+    resp = j.ok && j.respuesta ? j.respuesta : respuestaLocal(txt);
+  } catch (e) { resp = respuestaLocal(txt); }
+  t.remove(); burbuja(resp, 'bot');
+  historial.push({ role: 'model', text: resp });
+}
+$('#iaForm').onsubmit = e => { e.preventDefault(); preguntar(iaIn.value); };
 </script>
 </body>
 </html>
