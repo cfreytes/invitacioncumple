@@ -310,7 +310,13 @@ soundBtn.onclick = () => {
   soundOn = !soundOn;
   soundBtn.setAttribute('aria-pressed', soundOn);
   soundBtn.textContent = soundOn ? '🔊 Sonido activado' : '🔇 Activar sonido';
-  document.querySelectorAll('.clara.on video').forEach(v => { v.muted = !soundOn; v.play().catch(()=>{}); });
+  document.querySelectorAll('.clara video').forEach(v => {
+    if (v.closest('.clara').classList.contains('visible')) {
+      v.muted = !soundOn; v.play().catch(()=>{});
+    } else {
+      v.muted = true; v.pause();
+    }
+  });
 };
 
 // Aparecer cada Clara al llegar y reproducir su video
@@ -318,10 +324,13 @@ const io = new IntersectionObserver(entries => {
   entries.forEach(e => {
     const v = e.target.querySelector('video');
     if (e.isIntersecting) {
-      e.target.classList.add('on');
+      e.target.classList.add('on', 'visible');
+      // pausar cualquier otro video que siga sonando
+      document.querySelectorAll('.clara video').forEach(o => { if (o !== v) { o.pause(); o.muted = true; } });
       if (v) { v.currentTime = 0; v.muted = !soundOn; v.play().catch(() => { v.muted = true; v.play().catch(()=>{}); }); }
-    } else if (v) {
-      v.pause();
+    } else {
+      e.target.classList.remove('visible');
+      if (v) { v.pause(); v.muted = true; }
     }
   });
 }, { threshold: 0.55 });
